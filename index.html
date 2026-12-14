@@ -1,0 +1,1203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>Growth Audit — Hunch</title>
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: only light;
+  /* ---- Hunch, extracted from their App Store screens ---- */
+  --hn-bg:#FFFFFF; --hn-card:#FFFFFF; --hn-tile:#F3F3F4; --hn-chip:#F2F2F3; --hn-line:#E6E6E8;
+  --hn-crimson:#BA1F57; --hn-crimson-dk:#9E1848; --hn-pink:#D93A72; --hn-blush:#FBEEF2; --hn-edge:#1E1E1F;
+  --hn-ink:#1E1E1F; --hn-ink2:#3A3A3D; --hn-txt:#55555A; --hn-muted:#8B8B90; --hn-track:#E4E4E6; --hn-prog:#2B2B2D;
+  --hn-cream:#F7F1F2; --hn-night:#121011;
+  --r-ctl:10px; --r-media:22px;
+  /* ---- the report shell, in Hunch's own palette ---- */
+  --bg:#F7F1F2; --bg2:#FFFFFF; --surf:#FFFFFF;
+  --hair:rgba(30,30,31,.09); --hair2:rgba(30,30,31,.16);
+  --ink:#1E1E1F; --ink2:#4A4A4F; --ink3:#8B8B90;
+  --accent:#BA1F57; --accent-lift:#A01A4B;
+  --panel:#FFFFFF; --panel-ink:#161617; --panel-muted:#66666B; --panel-line:#ECE8E9;
+  --accent-ink:#8F1743;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);
+  font-family:'Noto Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 32px}
+@media(max-width:700px){.wrap{padding:0 20px}}
+
+/* ============ top bar ============ */
+.nav{position:sticky;top:0;z-index:70;background:rgba(247,241,242,.86);backdrop-filter:blur(18px) saturate(160%);
+  border-bottom:1px solid var(--hair)}
+.nav-in{max-width:1080px;margin:0 auto;padding:0 32px;height:58px;display:flex;align-items:center;gap:18px}
+@media(max-width:700px){.nav-in{padding:0 20px;gap:12px}}
+.nav-brand{display:flex;align-items:center;gap:9px;font-size:13.5px;font-weight:600;letter-spacing:-.01em}
+.nav-brand img{width:26px;height:26px;flex:none;display:block;border-radius:7px}
+.nav-brand span{color:var(--ink2);font-weight:500}
+.nav-brand b{color:var(--ink);font-weight:600}
+.nav-links{margin-left:auto;display:flex;gap:2px;align-items:center}
+.nav-links button{padding:7px 14px;border-radius:8px;font-size:13px;font-weight:600;color:var(--ink3);transition:.16s}
+.nav-links button:hover{color:var(--ink)}
+.nav-links button.on{color:var(--ink);background:#fff;box-shadow:0 1px 4px rgba(30,30,31,.08)}
+@media(max-width:640px){.nav-brand span{display:none}}
+
+.view{display:none}
+.view.on{display:block}
+
+/* ============ hero ============ */
+.hero{padding:104px 0 0;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-340px;left:50%;transform:translateX(-50%);
+  width:1100px;height:640px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(186,31,87,.14),transparent 72%)}
+.hero::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(40% 50% at 8% 20%,rgba(217,58,114,.10),transparent 70%),
+   radial-gradient(38% 45% at 92% 18%,rgba(232,170,120,.16),transparent 70%)}
+.hero>*{position:relative;z-index:1}
+.eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-lift);margin-bottom:26px}
+.hero h1{font-family:'Playfair Display',Georgia,serif;font-size:80px;line-height:.98;font-weight:700;letter-spacing:-.025em;margin:0 0 24px}
+@media(max-width:820px){.hero h1{font-size:54px}.hero{padding-top:70px}}
+.hero .lede{font-size:20px;line-height:1.5;font-weight:400;color:var(--ink2);max-width:600px;margin:0 auto;letter-spacing:-.012em}
+@media(max-width:820px){.hero .lede{font-size:17px}}
+.hero .meta{margin-top:30px;font-size:12.5px;color:var(--ink3);letter-spacing:.02em}
+.hero .meta b{color:var(--ink2);font-weight:600}
+
+.stats{display:flex;justify-content:center;gap:0;margin:70px auto 0;max-width:760px;
+  border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.stat{flex:1;padding:26px 14px;text-align:center;border-left:1px solid var(--hair)}
+.stat:first-child{border-left:none}
+.stat b{display:block;font-size:26px;font-weight:700;letter-spacing:-.03em;color:var(--ink)}
+.stat span{display:block;font-size:11.5px;color:var(--ink3);margin-top:5px;line-height:1.35}
+@media(max-width:700px){.stat b{font-size:19px}.stat{padding:18px 8px}}
+
+.fb{max-width:760px;margin:0 auto;padding:30px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:26px;text-align:left}
+@media(max-width:700px){.fb{grid-template-columns:1fr;gap:20px;padding-top:24px}}
+.fb-k{grid-column:1/-1;font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--ink3);text-align:center;margin-bottom:-6px}
+.fb-i{display:flex;gap:12px;align-items:flex-start}
+.fb-i .tick{width:18px;height:18px;flex:none;margin-top:3px;border-radius:50%;background:rgba(186,31,87,.12);
+  display:grid;place-items:center}
+.fb-i .tick svg{width:10px;height:10px;stroke:var(--accent-lift);stroke-width:3;fill:none;
+  stroke-linecap:round;stroke-linejoin:round}
+.fb-i p{font-size:14px;line-height:1.55;color:var(--ink2);margin:0}
+.fb-i p b{color:var(--ink);font-weight:700}
+
+.sec{padding:96px 0}
+.sec-k{font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink3);margin-bottom:18px}
+.sec h2{font-size:38px;line-height:1.14;font-weight:700;letter-spacing:-.035em;margin:0 0 20px;max-width:680px}
+@media(max-width:820px){.sec h2{font-size:29px}.sec{padding:64px 0}}
+.sec p.body{font-size:17px;line-height:1.66;color:var(--ink2);max-width:640px;margin:0 0 18px;letter-spacing:-.008em}
+.sec p.body b{color:var(--ink);font-weight:600}
+.rule{height:1px;background:var(--hair);margin:0}
+
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px;max-width:820px}
+@media(max-width:760px){.notes{grid-template-columns:1fr}}
+.note{background:var(--surf);border:1px solid var(--hair);box-shadow:0 2px 10px rgba(30,30,31,.04);border-radius:16px;padding:24px 26px}
+.note h4{font-size:15px;font-weight:700;letter-spacing:-.015em;margin:0 0 8px}
+.note p{font-size:14px;line-height:1.6;color:var(--ink2);margin:0}
+
+.ideas{display:flex;flex-direction:column;gap:0;margin-top:14px;border-top:1px solid var(--hair)}
+.idea{display:grid;grid-template-columns:52px 1fr 180px;gap:26px;align-items:start;
+  padding:30px 4px;border-bottom:1px solid var(--hair);text-align:left;width:100%;transition:.18s}
+.idea:hover{background:rgba(255,255,255,.7)}
+@media(max-width:780px){.idea{grid-template-columns:38px 1fr;gap:16px}}
+.idea .no{font-size:13px;font-weight:700;color:var(--ink3);padding-top:4px;letter-spacing:.02em}
+.idea h3{font-size:21px;line-height:1.25;font-weight:700;letter-spacing:-.024em;margin:0 0 7px}
+@media(max-width:820px){.idea h3{font-size:18px}}
+.idea p{font-size:14.5px;line-height:1.6;color:var(--ink2);margin:0;max-width:540px}
+.idea .out{text-align:right;padding-top:3px}
+@media(max-width:780px){.idea .out{grid-column:2;text-align:left;padding-top:12px}}
+.idea .out b{display:block;font-size:19px;font-weight:700;letter-spacing:-.025em;color:var(--accent-lift);white-space:nowrap}
+.idea .out span{display:block;font-size:10.5px;color:var(--ink3);margin-top:3px;letter-spacing:.04em;text-transform:uppercase;font-weight:600}
+.idea .seeit{display:inline-flex;align-items:center;gap:5px;margin-top:11px;font-size:12.5px;
+  font-weight:600;color:var(--accent-lift)}
+.idea .seeit svg{width:12px;height:12px}
+
+.band{background:var(--surf);border:1px solid var(--hair);border-radius:28px;box-shadow:0 2px 10px rgba(30,30,31,.04);padding:40px 44px;margin-top:44px;
+  display:flex;align-items:center;gap:36px;flex-wrap:wrap}
+@media(max-width:700px){.band{padding:28px 24px;gap:22px}}
+.band .lab{font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);margin-bottom:10px}
+.band .txt{flex:1;min-width:240px}
+.band .txt p{font-size:15.5px;line-height:1.6;color:var(--ink2);margin:0}
+.band .nums{display:flex;gap:34px}
+.band .nums div b{display:block;font-size:30px;font-weight:700;letter-spacing:-.035em;color:var(--accent-lift)}
+.band .nums div span{display:block;font-size:11px;color:var(--ink3);margin-top:2px;letter-spacing:.04em;
+  text-transform:uppercase;font-weight:600}
+
+.cta-row{display:flex;justify-content:center;margin-top:52px;align-items:center;gap:22px;flex-wrap:wrap}
+.bigbtn{display:inline-flex;align-items:center;gap:9px;background:var(--accent);color:#fff;
+  font-size:15px;font-weight:700;letter-spacing:-.01em;padding:15px 26px;border-radius:30px;transition:.16s}
+.bigbtn:hover{filter:brightness(1.1)}
+.bigbtn svg{width:15px;height:15px}
+
+.foot{border-top:1px solid var(--hair);padding:36px 0 70px;font-size:12.5px;line-height:1.6;color:var(--ink3)}
+
+/* ============ prototype stage ============ */
+.stage{display:grid;grid-template-columns:minmax(440px,1fr) minmax(400px,470px);gap:0;
+  align-items:start;min-height:calc(100vh - 58px)}
+@media(max-width:1080px){.stage{grid-template-columns:1fr}}
+.phonecol{padding:34px 24px 46px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.panelcol{border-left:1px solid var(--hair);background:var(--panel);color:var(--panel-ink);
+  min-height:calc(100vh - 58px);position:sticky;top:58px;max-height:calc(100vh - 58px);overflow-y:auto}
+@media(max-width:1080px){.panelcol{position:static;max-height:none;border-left:none;border-top:1px solid var(--hair)}}
+
+.phone{position:relative;width:390px;height:844px;flex:none;background:#000;border:11px solid #000;
+  border-radius:46px;box-shadow:0 0 0 1.5px #DCCFD3,0 34px 70px -22px rgba(30,30,31,.35)}
+.phone-in{position:absolute;inset:0;border-radius:36px;overflow:hidden;background:var(--hn-bg);color-scheme:only light}
+.island{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:104px;height:30px;background:#000;
+  border-radius:16px;z-index:60;pointer-events:none}
+.sbar{position:absolute;top:0;left:0;right:0;height:50px;z-index:55;pointer-events:none;display:flex;
+  align-items:center;justify-content:space-between;padding:14px 28px 0 34px;font:700 15px/1 'Noto Sans',sans-serif;color:#111;transition:color .3s}
+.sbar.light{color:#fff}
+.sbar .glyphs{display:flex;gap:5px;align-items:center}
+.homebar{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);width:134px;height:5px;
+  border-radius:3px;background:#111;z-index:56;pointer-events:none;transition:background .3s}
+.homebar.light{background:rgba(255,255,255,.9)}
+.screenwrap{position:absolute;inset:0;overflow:hidden;background:var(--hn-bg)}
+
+/* ============ phone screens — Hunch's system, all prefixed scr-/hn- ============ */
+.scr{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--hn-bg);color:var(--hn-ink);
+  font-family:'Noto Sans',-apple-system,sans-serif;
+  transform:translateX(100%);transition:transform .36s cubic-bezier(.32,.72,0,1);z-index:10;will-change:transform}
+.scr.is-active{transform:translateX(0);z-index:20}
+.scr.is-past{transform:translateX(-24%)}
+.scr.sheet{transform:translateY(100%)}
+.scr.sheet.is-active{transform:translateY(0);z-index:30}
+.scr.nofx{transition:none}
+.scr-top{flex:none;padding:58px 22px 0;position:relative;z-index:2}
+.scr-body{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:0 22px;scrollbar-width:none;position:relative;z-index:2}
+.scr-body::-webkit-scrollbar{display:none}
+.scr-foot{flex:none;padding:14px 22px 30px;position:relative;z-index:2;border-top:1px solid var(--hn-line);background:var(--hn-bg)}
+.scr-foot.clean{border-top:none;background:transparent}
+
+/* header: back + "Dating Preferences" + their thin progress bar */
+.hn-headrow{display:flex;align-items:center;gap:6px;height:24px}
+.hn-back{width:28px;height:28px;margin-left:-6px;display:grid;place-items:center;color:var(--hn-ink2)}
+.hn-back svg{width:20px;height:20px}
+.hn-sect{font-size:14px;font-weight:500;color:var(--hn-ink2)}
+.hn-prog{height:6px;border-radius:3px;background:var(--hn-track);overflow:hidden;margin-top:10px}
+.hn-prog i{display:block;height:100%;background:var(--hn-prog);border-radius:3px;transition:width .4s cubic-bezier(.32,.72,0,1)}
+.hn-h{font-size:26px;line-height:1.2;font-weight:700;letter-spacing:-.022em;margin:26px 0 0;color:var(--hn-ink)}
+.hn-sub{font-size:15px;line-height:1.45;color:var(--hn-txt);margin:8px 0 0}
+
+/* their button: crimson, 10px radius, dark offset edge */
+.hn-btn{display:block;width:100%;height:52px;border-radius:var(--r-ctl);background:var(--hn-crimson);color:#fff;
+  font:600 16px/1 'Noto Sans',sans-serif;letter-spacing:-.005em;transition:filter .15s,transform .1s;
+  box-shadow:3px 4px 0 var(--hn-edge)}
+.hn-btn:hover{filter:brightness(1.06)}
+.hn-btn:active{transform:translate(2px,2px);box-shadow:1px 2px 0 var(--hn-edge)}
+.hn-btn[disabled]{background:#E4B5C5;box-shadow:none;cursor:default}
+.hn-ghost{display:block;width:100%;height:40px;margin-top:8px;font:600 15px/1 'Noto Sans',sans-serif;color:var(--hn-txt)}
+.hn-helper{font-size:12.5px;line-height:1.4;color:var(--hn-muted);text-align:center;margin:0 0 10px}
+
+/* welcome */
+.scr--welcome{background:var(--hn-night)}
+.hn-wphoto{position:absolute;left:0;right:0;top:0;height:560px;z-index:0}
+.hn-wphoto img{width:100%;height:100%;object-fit:cover;object-position:66% 30%;display:block}
+.hn-wphoto::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(18,16,17,.88) 0%,rgba(18,16,17,.15) 30%,rgba(18,16,17,0) 55%,rgba(18,16,17,.75) 85%,var(--hn-night) 100%)}
+.hn-serif{font-family:'Playfair Display',Georgia,serif;letter-spacing:-.02em}
+.hn-wh{font-size:42px;line-height:1.04;color:#fff;margin:6px 0 0}
+.hn-wh span{display:block;font-weight:400}
+.hn-wh b{display:block;font-weight:700}
+.scr--welcome .scr-top{padding-top:76px}
+.scr--welcome .scr-body{display:flex;flex-direction:column}
+.scr--welcome .scr-foot{background:var(--hn-night);border-top:none}
+.hn-siacard{margin-top:auto;margin-bottom:6px;display:flex;align-items:center;gap:14px;background:#fff;border-radius:22px;
+  padding:14px 16px;box-shadow:0 0 0 3px rgba(217,58,114,.35),0 10px 30px rgba(0,0,0,.35)}
+.hn-siacard img{width:52px;height:52px;border-radius:50%;flex:none;display:block}
+.hn-siacard .k{font-size:12.5px;color:var(--hn-crimson);font-weight:500}
+.hn-siacard .v{font-size:17px;font-weight:700;color:var(--hn-ink2);line-height:1.2;margin-top:2px}
+.hn-siacard .w{font-size:13.5px;color:var(--hn-txt);margin-top:2px}
+.hn-siacard .w i{display:inline-block;width:1px;height:12px;background:#CFCFD2;margin:0 7px;vertical-align:-1px}
+.hn-siacard svg{width:18px;height:18px;margin-left:auto;flex:none;color:var(--hn-muted)}
+.hn-login{font-size:14px;color:rgba(255,255,255,.7);text-align:center;margin-top:16px}
+.hn-login b{color:#fff;font-weight:600}
+.scr--welcome .hn-btn{box-shadow:3px 4px 0 #000}
+
+/* intent rows — their grey chips, grown into rows */
+.hn-opts{display:flex;flex-direction:column;gap:10px;margin-top:24px}
+.hn-opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--hn-chip);border:2px solid transparent;
+  border-radius:14px;padding:15px 16px;font:500 16px/1.3 'Noto Sans',sans-serif;color:var(--hn-ink2);transition:.16s}
+.hn-opt svg.ic{width:20px;height:20px;flex:none;stroke:var(--hn-ink2);stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.hn-opt .bx{margin-left:auto;width:24px;height:24px;flex:none;border-radius:7px;border:2px solid #CFCFD2;display:grid;place-items:center;transition:.16s}
+.hn-opt .bx svg{width:13px;height:13px;stroke:#fff;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.hn-opt.on{border-color:var(--hn-crimson);background:var(--hn-blush);color:var(--hn-ink)}
+.hn-opt.on .bx{background:var(--hn-crimson);border-color:var(--hn-crimson)}
+.hn-opt.on .bx svg{opacity:1}
+
+/* Weekly Schedule — their grid, working */
+.hn-week{margin-top:22px;background:var(--hn-card);border:1px solid var(--hn-line);border-radius:22px;padding:18px 14px 16px;
+  box-shadow:0 8px 24px rgba(30,30,31,.06)}
+.hn-week-t{display:flex;align-items:center;gap:9px;font-size:18px;font-weight:600;color:var(--hn-ink2);padding-left:4px}
+.hn-week-t svg{width:21px;height:21px;stroke:var(--hn-ink2);stroke-width:1.7;fill:none}
+.hn-grid{display:grid;grid-template-columns:34px repeat(7,1fr);gap:7px 6px;margin-top:16px;align-items:center}
+.hn-grid .dh{font-size:12.5px;font-weight:500;color:var(--hn-muted);text-align:center}
+.hn-grid .dh.we{color:var(--hn-crimson)}
+.hn-grid .rh{display:grid;place-items:center;color:var(--hn-muted)}
+.hn-grid .rh svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round}
+.hn-cell{aspect-ratio:1;border-radius:8px;background:var(--hn-tile);display:grid;place-items:center;transition:.14s}
+.hn-cell svg{width:15px;height:15px;stroke:#fff;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.hn-cell.on{background:var(--hn-crimson)}
+.hn-cell.on svg{opacity:1}
+.hn-legend{display:flex;gap:16px;margin-top:14px;padding-left:4px;font-size:13px;color:var(--hn-muted)}
+.hn-legend span{display:flex;align-items:center;gap:5px}
+.hn-legend svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round}
+
+/* first date: vibe tiles + their $$$$ marks */
+.hn-lab{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--hn-muted);margin:24px 0 10px}
+.hn-vibes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hn-vibe{display:flex;flex-direction:column;align-items:flex-start;gap:10px;background:var(--hn-chip);border:2px solid transparent;border-radius:16px;
+  padding:14px 14px 13px;text-align:left;transition:.16s}
+.hn-vibe svg{width:24px;height:24px;stroke:var(--hn-ink2);stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.hn-vibe b{font-size:15.5px;font-weight:600;color:var(--hn-ink2)}
+.hn-vibe small{font-size:12.5px;color:var(--hn-muted);margin-top:-8px}
+.hn-vibe.on{border-color:var(--hn-crimson);background:var(--hn-blush)}
+.hn-vibe.on svg{stroke:var(--hn-crimson)}
+.hn-bud{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.hn-bud button{height:50px;border-radius:12px;background:var(--hn-chip);border:2px solid transparent;font:700 17px/1 'Noto Sans',sans-serif;color:#C4C4C8;transition:.16s}
+.hn-bud button em{font-style:normal;color:var(--hn-ink2)}
+.hn-bud button.on{border-color:var(--hn-crimson);background:var(--hn-blush)}
+.hn-budnote{font-size:13.5px;color:var(--hn-txt);margin-top:10px}
+
+/* loader */
+.hn-loadwrap{display:flex;flex-direction:column;align-items:center;padding-top:30px}
+.hn-siaring{position:relative;width:104px;height:104px}
+.hn-siaring img{width:104px;height:104px;border-radius:50%;display:block;position:relative;z-index:2}
+.hn-siaring::before{content:'';position:absolute;inset:-10px;border-radius:50%;border:2px solid rgba(186,31,87,.35);animation:pulse 1.6s ease-out infinite}
+@keyframes pulse{from{transform:scale(.9);opacity:1}to{transform:scale(1.25);opacity:0}}
+.hn-load-h{font-size:23px;line-height:1.2;font-weight:700;letter-spacing:-.02em;text-align:center;margin:26px 0 22px;color:var(--hn-ink)}
+.hn-lsteps{width:100%;display:flex;flex-direction:column;gap:13px}
+.hn-ls{display:flex;align-items:center;gap:12px;font-size:15px;line-height:1.35;color:var(--hn-muted);transition:.35s}
+.hn-ls.on{color:var(--hn-ink2)}
+.hn-ls .d{width:24px;height:24px;flex:none;border-radius:50%;border:2px solid #D8D8DB;display:grid;place-items:center;transition:.35s}
+.hn-ls.on .d{background:var(--hn-crimson);border-color:var(--hn-crimson)}
+.hn-ls .d svg{width:12px;height:12px;stroke:#fff;stroke-width:3.2;fill:none;opacity:0;stroke-linecap:round;stroke-linejoin:round}
+.hn-ls.on .d svg{opacity:1}
+.hn-ls b{color:var(--hn-ink);font-weight:600}
+.hn-story{width:100%;margin-top:30px;border:2px solid var(--hn-crimson);border-radius:22px;padding:16px 18px;min-height:96px}
+.hn-story p{font-family:'Playfair Display',Georgia,serif;font-size:19px;line-height:1.3;color:var(--hn-ink)}
+.hn-story b{display:block;margin-top:8px;font-size:12.5px;font-weight:600;color:var(--hn-crimson)}
+
+/* payoff: Sia's card, their venue card */
+.hn-sia{border:2px solid var(--hn-crimson);border-radius:22px;padding:16px 16px 14px;margin-top:18px;background:var(--hn-card)}
+.hn-sia-h{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:600;color:var(--hn-ink2)}
+.hn-sia-h img{width:30px;height:30px;border-radius:50%}
+.hn-sia p{font-size:14.5px;line-height:1.55;color:var(--hn-ink2);margin-top:10px}
+.hn-sia p b{color:var(--hn-ink);font-weight:700}
+.hn-venue{border:1px solid var(--hn-line);border-radius:16px;padding:12px 12px 12px;margin-top:12px}
+.hn-venue .n{font-size:15px;font-weight:700;color:var(--hn-ink2)}
+.hn-venue .m{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--hn-txt);margin-top:4px;flex-wrap:wrap}
+.hn-venue .m i{width:1px;height:13px;background:#D8D8DB}
+.hn-venue .m .st{color:#F2B01E}
+.hn-venue .m .dl em{font-style:normal;font-weight:700;color:var(--hn-ink2)}
+.hn-venue .m .dl{color:#C4C4C8;font-weight:700}
+.hn-venue .ph{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.hn-venue .ph img{width:100%;aspect-ratio:1.7;object-fit:cover;border-radius:10px;display:block}
+.hn-slots{display:flex;gap:8px;flex-wrap:wrap}
+.hn-slot{height:36px;padding:0 13px;border-radius:18px;background:var(--hn-chip);border:2px solid transparent;font:600 13px/1 'Noto Sans',sans-serif;color:var(--hn-ink2);transition:.16s}
+.hn-slot.on{border-color:var(--hn-crimson);background:var(--hn-blush);color:var(--hn-crimson)}
+.hn-drop{display:flex;align-items:center;gap:12px;margin-top:16px;background:var(--hn-chip);border-radius:14px;padding:12px 14px}
+.hn-drop svg{width:22px;height:22px;flex:none;stroke:var(--hn-crimson);stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.hn-drop div{font-size:13px;line-height:1.4;color:var(--hn-txt)}
+.hn-drop div b{display:block;font-size:14px;color:var(--hn-ink);font-weight:700}
+
+/* paywall */
+.scr--pay .scr-top{padding:0}
+.hn-payphoto{position:relative;height:150px;margin:0}
+.hn-payphoto img{width:100%;height:100%;object-fit:cover;object-position:60% 28%;display:block}
+.hn-payphoto::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,16,17,.45) 0%,rgba(18,16,17,0) 35%,rgba(255,255,255,0) 60%,var(--hn-bg) 100%)}
+.hn-x{position:absolute;right:16px;top:52px;z-index:5;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.88);
+  display:grid;place-items:center;color:var(--hn-ink);box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.hn-x svg{width:18px;height:18px}
+.hn-plus{position:absolute;left:22px;bottom:4px;z-index:3;display:flex;align-items:center;gap:7px}
+.hn-plus img{height:28px;display:block}
+.hn-plus span{background:var(--hn-crimson);color:#fff;font:700 12px/1 'Noto Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:5px 8px;border-radius:7px}
+.hn-payh{font-size:25px;line-height:1.16;font-weight:700;letter-spacing:-.022em;margin:12px 22px 0;color:var(--hn-ink)}
+.hn-paysub{font-size:14.5px;color:var(--hn-txt);margin:6px 22px 0}
+.hn-proof{display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px;border-top:1px solid var(--hn-line);border-bottom:1px solid var(--hn-line)}
+.hn-proof div{padding:10px 4px;text-align:center;border-left:1px solid var(--hn-line)}
+.hn-proof div:first-child{border-left:none}
+.hn-proof b{display:block;font-family:'Playfair Display',Georgia,serif;font-size:21px;font-weight:700;color:var(--hn-crimson);line-height:1.1}
+.hn-proof span{display:block;font-size:11px;line-height:1.3;color:var(--hn-txt);margin-top:3px}
+.hn-feat{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.hn-f{display:flex;align-items:center;gap:11px;font-size:14.5px;line-height:1.3;color:var(--hn-ink2)}
+.hn-f .c{width:22px;height:22px;flex:none;border-radius:50%;background:var(--hn-crimson);display:grid;place-items:center}
+.hn-f .c svg{width:11px;height:11px;stroke:#fff;stroke-width:3.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.hn-f b{font-weight:700;color:var(--hn-ink)}
+.hn-quote{margin-top:14px;font-size:13.5px;color:var(--hn-txt);display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.hn-quote q{font-family:'Playfair Display',Georgia,serif;font-size:16px;color:var(--hn-ink);quotes:'“' '”'}
+.hn-plans{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.hn-plan{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;background:var(--hn-card);
+  border:2px solid var(--hn-line);border-radius:14px;padding:10px 14px;transition:.16s}
+.hn-plan.on{border-color:var(--hn-crimson);background:var(--hn-blush)}
+.hn-plan .t{display:block;font-size:16px;font-weight:700;color:var(--hn-ink)}
+.hn-plan .s{display:block;font-size:13px;color:var(--hn-txt);margin-top:2px}
+.hn-plan .p{text-align:right;font-size:16px;font-weight:700;color:var(--hn-ink);white-space:nowrap}
+.hn-plan .p small{display:block;font-size:12px;font-weight:500;color:var(--hn-txt)}
+.hn-radio{width:22px;height:22px;flex:none;border-radius:50%;border:2px solid #CFCFD2;display:grid;place-items:center;transition:.16s}
+.hn-plan.on .hn-radio{border-color:var(--hn-crimson)}
+.hn-radio i{width:10px;height:10px;border-radius:50%;background:var(--hn-crimson);opacity:0}
+.hn-plan.on .hn-radio i{opacity:1}
+.hn-plan .l{display:flex;align-items:center;gap:12px}
+.hn-trust{font-size:12.5px;color:var(--hn-txt);text-align:center;margin:0 0 10px}
+.hn-legal{display:flex;justify-content:center;gap:18px;margin-top:10px}
+.hn-legal a{font-size:11.5px;color:var(--hn-muted);text-decoration:none}
+.scr--pay .scr-foot{padding-top:12px;padding-bottom:22px}
+
+/* offer: a sheet, comparison-led, 3 Months SKU */
+.scr--offer{background:var(--hn-cream)}
+.scr--offer .scr-top{padding-top:62px}
+.hn-handle{width:40px;height:5px;border-radius:3px;background:#D7CDD0;margin:0 auto}
+.scr--offer .hn-x{top:66px;background:#fff}
+.hn-oh{font-family:'Playfair Display',Georgia,serif;font-size:31px;line-height:1.1;font-weight:700;letter-spacing:-.02em;text-align:center;color:var(--hn-ink);margin:30px 20px 0}
+.hn-oh span{display:block;font-weight:400}
+.hn-osub{font-size:14.5px;color:var(--hn-txt);text-align:center;margin-top:8px}
+.hn-tbl{margin-top:18px;background:var(--hn-card);border-radius:20px;padding:6px 14px;border:1px solid var(--hn-line)}
+.hn-tr{display:grid;grid-template-columns:1fr 56px 56px;align-items:center;min-height:44px;border-top:1px solid var(--hn-line);font-size:14px;color:var(--hn-ink2)}
+.hn-tr:first-child{border-top:none}
+.hn-tr.hd{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--hn-muted);min-height:36px}
+.hn-tr.hd span:last-child{color:var(--hn-crimson)}
+.hn-tr span:nth-child(n+2){text-align:center;display:grid;place-items:center}
+.hn-tr .y{width:20px;height:20px;border-radius:50%;background:var(--hn-crimson);display:grid;place-items:center}
+.hn-tr .y svg{width:10px;height:10px;stroke:#fff;stroke-width:3.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.hn-tr .g{width:20px;height:20px;border-radius:50%;background:#E3E3E6;display:grid;place-items:center}
+.hn-tr .g svg{width:10px;height:10px;stroke:#fff;stroke-width:3.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.hn-tr .n{color:#C4C4C8;font-weight:700}
+.hn-tr .bl{font-size:11.5px;color:var(--hn-muted)}
+.hn-ocard{margin-top:14px;background:var(--hn-card);border:2px solid var(--hn-crimson);border-radius:20px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hn-ocard .t{font-size:16px;font-weight:700;color:var(--hn-ink)}
+.hn-ocard .s{font-size:13px;color:var(--hn-txt);margin-top:2px}
+.hn-ocard .p{text-align:right}
+.hn-ocard .p b{display:block;font-family:'Playfair Display',Georgia,serif;font-size:26px;font-weight:700;color:var(--hn-crimson);line-height:1}
+.hn-ocard .p small{display:block;font-size:12px;color:var(--hn-txt);margin-top:3px}
+.scr--offer .scr-foot{background:var(--hn-cream);border-top:none}
+
+/* notifications, after purchase */
+.hn-done{font-size:13px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--hn-crimson);margin-top:30px}
+.hn-notes{display:flex;flex-direction:column;gap:10px;margin-top:26px;background:linear-gradient(160deg,#2A1E24,#121011);border-radius:24px;padding:18px 12px}
+.hn-note{display:flex;gap:10px;background:rgba(255,255,255,.88);border-radius:16px;padding:11px 12px;align-items:flex-start}
+.hn-note img{width:34px;height:34px;border-radius:9px;flex:none;display:block}
+.hn-note div{flex:1;font-size:13px;line-height:1.38;color:#2A2A2C}
+.hn-note div b{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:#111}
+.hn-note div b small{font-weight:500;color:#77777C;font-size:12px}
+.hn-perm{font-size:14px;line-height:1.5;color:var(--hn-txt);margin-top:18px}
+
+/* dark mode — an approximation: no dark frames were available */
+.phone-in.dark{--hn-bg:#141213;--hn-card:#1E1B1D;--hn-tile:#2A2629;--hn-chip:#242023;--hn-line:#332E31;--hn-blush:#3A1A26;
+  --hn-ink:#F5F1F2;--hn-ink2:#E2DCDE;--hn-txt:#B4ACAF;--hn-muted:#857D80;--hn-track:#2E2A2D;--hn-prog:#F5F1F2;--hn-cream:#191617;
+  --hn-edge:#000;background:var(--hn-bg)}
+.phone-in.dark .screenwrap{background:var(--hn-bg)}
+.phone-in.dark .hn-opt:not(.on) .bx,.phone-in.dark .hn-plan:not(.on) .hn-radio{border-color:#4A4447}
+.phone-in.dark .hn-btn[disabled]{background:#4A2433;color:#A68A94}
+.phone-in.dark .hn-ls .d{border-color:#4A4447}
+.phone-in.dark .hn-x{background:rgba(30,27,29,.9);color:var(--hn-ink)}
+.phone-in.dark .hn-handle{background:#3D3739}
+.phone-in.dark .hn-tr .g{background:#3A3437}
+.phone-in.dark .hn-tr .n,.phone-in.dark .hn-bud button,.phone-in.dark .hn-venue .m .dl{color:#5A5357}
+.phone-in.dark .hn-bud button em,.phone-in.dark .hn-venue .m .dl em{color:var(--hn-ink2)}
+.phone-in.dark .hn-plus img{filter:brightness(1.35)}
+.phone-in.dark .hn-week{box-shadow:none}
+.phone-in.dark .hn-notes{background:linear-gradient(160deg,#2A1E24,#0B0A0A)}
+
+/* prototype toolbar, walkthrough, QR */
+.tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:520px}
+.seg{display:inline-flex;align-items:center;background:#fff;border:1px solid #E6DDE0;border-radius:20px;padding:3px;gap:2px}
+.seg button{padding:6px 11px;border-radius:16px;font:600 12px/1 'Noto Sans',sans-serif;color:var(--ink2);transition:.14s}
+.seg button.on{background:var(--ink);color:#fff}
+.demo-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:20px;background:var(--accent);color:#fff;
+  font:700 12px/1 'Noto Sans',sans-serif}
+.demo-cap{width:390px;max-width:calc(100vw - 24px);background:#fff;border:1px solid var(--hair);border-radius:16px;padding:14px 14px 12px;
+  display:flex;align-items:center;gap:12px;position:relative;overflow:hidden;box-shadow:0 4px 18px rgba(30,30,31,.07)}
+.demo-cap .bar{position:absolute;left:0;top:0;right:0;height:3px;background:#F0EAEC}
+.demo-cap .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s linear}
+.demo-cap p{flex:1;font-size:13.5px;line-height:1.45;color:var(--ink);margin:0;font-weight:500}
+.demo-cap button{font:700 12px/1 'Noto Sans',sans-serif;color:var(--ink2);padding:7px 10px;border-radius:12px;border:1px solid #E6DDE0;flex:none}
+.finger{position:absolute;z-index:90;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(30,30,31,.26);
+  border:2px solid rgba(255,255,255,.95);box-shadow:0 4px 14px rgba(0,0,0,.25);pointer-events:none;opacity:0;left:50%;top:60%;
+  transition:left .32s cubic-bezier(.4,0,.2,1),top .32s cubic-bezier(.4,0,.2,1),opacity .2s,transform .15s}
+.finger.show{opacity:1}
+.finger.press{transform:scale(.78);background:rgba(30,30,31,.4)}
+.qr{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--hair);border-radius:16px;padding:10px 16px 10px 10px;text-align:left}
+.qr img{width:123px;height:123px;display:block;image-rendering:pixelated;border-radius:6px}
+.qr span{font-size:12.5px;line-height:1.45;color:var(--ink2)}
+.qr b{display:block;color:var(--ink);font-size:13.5px}
+@media(max-width:1080px){.qr{display:none}}
+
+#view-proto .tools{order:0} #view-proto .demo-cap{order:1} #view-proto .phone{order:2} #view-proto .chips{order:3}
+#view-proto .chiphint{order:4} #view-proto .qr{order:5}
+.cta-row .qr{order:2}
+/* on a phone: the prototype is the screen */
+@media(max-width:500px){
+  #view-proto .phonecol{padding:0 0 28px;gap:14px}
+  #view-proto .phone{width:100vw;height:calc(100svh - 58px);min-height:640px;border:0;border-radius:0;box-shadow:none;order:1}
+  #view-proto .phone-in{border-radius:0}
+  #view-proto .island,#view-proto .sbar,#view-proto .homebar{display:none}
+  #view-proto .scr-top{padding-top:18px}
+  #view-proto .scr-foot{padding-bottom:18px}
+  #view-proto .scr--welcome .scr-top{padding-top:34px}
+  #view-proto .scr--pay .scr-top{padding-top:0}
+  #view-proto .hn-payphoto{height:180px}
+  #view-proto .hn-x{top:14px}
+  #view-proto .scr--offer .scr-top{padding-top:16px}
+  #view-proto .scr--offer .hn-x{top:20px}
+  #view-proto .scr--pay .scr-foot{padding-bottom:16px}
+  #view-proto .tools{order:3;padding:0 12px}
+  #view-proto .demo-cap{position:fixed;left:12px;right:12px;bottom:12px;width:auto;max-width:none;z-index:95}
+  #view-proto .chips{order:4;padding:0 12px}
+  #view-proto .chiphint{order:5}
+}
+
+.herobtns{display:flex;justify-content:center;margin-top:30px}
+.ghostbtn{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--hair2);color:var(--ink);font-size:14px;
+  font-weight:700;padding:9px 20px 9px 9px;border-radius:30px;box-shadow:0 2px 12px rgba(30,30,31,.06);transition:.16s}
+.ghostbtn:hover{box-shadow:0 4px 18px rgba(30,30,31,.1)}
+.ghostbtn .pl{width:30px;height:30px;border-radius:50%;background:var(--accent);display:grid;place-items:center}
+.ghostbtn .pl svg{width:12px;height:12px;fill:#fff;margin-left:2px}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:470px;margin:0 auto}
+.chip{padding:7px 13px;border-radius:20px;border:1px solid #E6DDE0;background:#fff;
+  font:600 12px/1 'Noto Sans',sans-serif;color:var(--ink2);transition:.14s}
+.chip:hover{color:var(--ink);border-color:#CDBFC4}
+.chip.offer{border-style:dashed;border-color:var(--accent);color:var(--accent-lift)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff;border-style:solid}
+.chiphint{text-align:center;font-size:11px;color:var(--ink3);margin:0;max-width:430px}
+
+/* ============ the short panel ============ */
+.pn{padding:30px 30px 60px}
+.pn-n{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink)}
+.pn-n.ctx{color:var(--panel-muted)}
+.pn-t{font-size:23px;line-height:1.18;font-weight:700;letter-spacing:-.028em;margin:8px 0 0;color:var(--panel-ink)}
+.pn-hyp{font-size:15px;line-height:1.62;color:#2E2E31;margin:16px 0 0}
+.pn-hyp b{font-weight:700;color:var(--panel-ink)}
+.pn-out{margin-top:22px;border-top:1px solid var(--panel-line);padding-top:18px}
+.pn-out .lab{font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--panel-muted)}
+.pn-out .v{font-size:31px;font-weight:700;letter-spacing:-.035em;color:var(--accent-ink);margin-top:7px;line-height:1}
+.pn-kept{margin-top:22px;font-size:12.5px;line-height:1.55;color:var(--panel-muted)}
+.pn-kept b{color:#2E2E31;font-weight:700}
+.pn-foot{font-size:11.5px;line-height:1.55;color:var(--panel-muted);border-top:1px solid var(--panel-line);
+  padding-top:14px;margin-top:26px}
+.pn-sep{height:1px;background:var(--panel-line);margin:26px 0}
+.hidden{display:none !important}
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <div class="nav-in">
+    <div class="nav-brand">
+      <img src="img/icon.png" alt="Hunch">
+      <b>Growth Audit</b><span>· Hunch</span>
+    </div>
+    <div class="nav-links">
+      <button class="on" data-view="over">Overview</button>
+      <button data-view="proto">Prototype</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= OVERVIEW ======================= -->
+<div class="view on" id="view-over">
+
+<div class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Growth Audit · December 2026</div>
+    <h1>Hunch</h1>
+    <p class="lede">Five ideas to unlock more revenue from the traffic you already have.</p>
+    <div class="meta">Prepared by <b>Adapty</b> · based on your App Store listing, hunch.co and your public App Store reviews</div>
+    <div class="herobtns"><button class="ghostbtn" data-demo><span class="pl"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg></span>Watch the 30-second walkthrough</button></div>
+    <div class="stats">
+      <div class="stat"><b>30,000+</b><span>apps run subscriptions<br>on Adapty</span></div>
+      <div class="stat"><b>5</b><span>ideas, each rebuilt<br>as a working screen</span></div>
+      <div class="stat"><b>0</b><span>design changes<br>to your art direction</span></div>
+    </div>
+
+    <div class="fb">
+      <div class="fb-k">Built in Adapty Flow Builder</div>
+      <div class="fb-i">
+        <span class="tick"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <p><b>Millions of dollars</b> in subscription revenue pass through Flow Builder every month.</p>
+      </div>
+      <div class="fb-i">
+        <span class="tick"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <p><b>Nearly 500 apps</b> actively build their paywalls and onboarding in it — plenty of them past $100K MRR.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="wrap">
+    <div class="sec-k">What this is</div>
+    <h2>We looked at Hunch the way a new dater meets it, then rebuilt the moments we think are leaving money on the table.</h2>
+    <p class="body">Adapty powers subscriptions for <b>30,000+ apps</b>, so we get to see what actually moves conversion and ARPU across the market rather than inside one app. We pointed that at Hunch: the screens in your App Store listing, hunch.co and your Plus and Pro page, your ten store prices, and your most recent App Store reviews. Then we looked for gaps between what you already have and what you show people at the moment they decide.</p>
+    <p class="body">What follows is five ideas — not fifteen. Each one is a hypothesis you can A/B test, and each one is built into a clickable prototype so you can see it rather than imagine it. <b>The prototype uses your design, not ours.</b></p>
+
+    <div class="notes">
+      <div class="note">
+        <h4>We did not redesign your app</h4>
+        <p>Every screen is built from your parts — your crimson button with its dark edge, the Weekly Schedule grid, Sia's card, your venue card and its $$$$ marks, your Playfair headlines. Only the order changed, plus a few things you already own but do not show at the right moment.</p>
+      </div>
+      <div class="note">
+        <h4>You may have tested some of this</h4>
+        <p>We are working from the outside, so we cannot see your experiment history. If one of these is something you have already run, tell us — we will go deeper on the rest rather than repeat it.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="rule"></div>
+
+<div class="sec">
+  <div class="wrap">
+    <div class="sec-k">The five ideas</div>
+    <h2>Ranked by what we would test first.</h2>
+    <p class="body">Each one links straight to the screen in the prototype.</p>
+
+    <div class="ideas">
+      <button class="idea" data-jump="offer">
+        <span class="no">01</span>
+        <span>
+          <h3>Give one real second chance on close</h3>
+          <p>Your store already sells Hunch Plus for 3 Months at $49.99. That is $3.85 a week, 61% less than weekly at $9.99, and nobody is shown that sum. Show it once, when someone closes the paywall, instead of the Hunch+ pop-up one reviewer says kept coming back after they pressed X.</p>
+          <span class="seeit">See the screen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+        <span class="out"><b>ARPU +10–15%</b><span>second chance</span></span>
+      </button>
+
+      <button class="idea" data-jump="paywall">
+        <span class="no">02</span>
+        <span>
+          <h3>Put their free evening in the headline</h3>
+          <p>You ask when people are free, and the Weekly Schedule is your best screen. Let the paywall open on the first slot they ticked: “Make your Friday 8 PM a date”. Change the grid and the headline changes with it.</p>
+          <span class="seeit">See the screen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+        <span class="out"><b>CR +15–20%</b><span>to purchase</span></span>
+      </button>
+
+      <button class="idea" data-jump="plan">
+        <span class="no">03</span>
+        <span>
+          <h3>Let Sia show the first plan before the price</h3>
+          <p>Reviewers call it refreshing that you ask about availability and price range. Read those answers back while Sia sets up. Then show the plan they could get: day, time, kind of place and price band, on your own Sia card and venue card. Promise and payoff, before any price.</p>
+          <span class="seeit">See the screen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+        <span class="out"><b>CR +10–15%</b><span>to purchase</span></span>
+      </button>
+
+      <button class="idea" data-jump="paywall">
+        <span class="no">04</span>
+        <span>
+          <h3>Put 2.4M daters and real couples next to the price</h3>
+          <p>hunch.co says 2.4M+ daters, 1.47M+ dates planned and under five days from match to “see you there”, with six couples' stories. Your recent reviews keep asking whether the people are real. Answer that where someone is deciding to pay: beside the plans.</p>
+          <span class="seeit">See the screen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+        <span class="out"><b>CR +10–15%</b><span>to purchase</span></span>
+      </button>
+
+      <button class="idea" data-jump="notify">
+        <span class="no">05</span>
+        <span>
+          <h3>Ask for notifications after the purchase, as the 5 PM drop</h3>
+          <p>Your daily drop lands at 5 PM, and Sia sends the plans. That is the best reason Hunch has to send a notification. Ask once someone has paid, showing the two messages they will get, rather than before the paywall with no reason attached.</p>
+          <span class="seeit">See the screen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+        <span class="out"><b>CR +10–15%</b><span>to purchase</span></span>
+      </button>
+    </div>
+
+    <div class="band">
+      <div class="txt">
+        <div class="lab">Potential outcome</div>
+        <p>Together these five turn the answers people already give you into the reason to pay: what Sia does with their evening, proof that the people are real, and one fair second chance. Potential result: revenue up to +30%.</p>
+      </div>
+      <div class="nums">
+        <div><b>+25%</b><span>CR to purchase</span></div>
+        <div><b>+15%</b><span>ARPU</span></div>
+      </div>
+    </div>
+
+    <div class="cta-row">
+      <div class="qr"><img src="img/qr.svg" alt="QR code for the prototype"><span><b>Or open it on your phone</b>Scan to try the flow in your hand.</span></div>
+      <button class="bigbtn" data-view="proto">Open the prototype
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="foot">
+  <div class="wrap">
+    Impact ranges are Adapty's expected effect from teardowns and A/B tests across subscription apps — not measured lift for Hunch. Every price, rating, quote, figure and feature line here and in the prototype comes from Hunch's own App Store listing, in-app purchase list, hunch.co and its Hunch Plus page.
+  </div>
+</div>
+</div><!-- /view-over -->
+
+<!-- ======================= PROTOTYPE ======================= -->
+<div class="view" id="view-proto">
+<div class="stage">
+  <div class="phonecol">
+    <div class="tools" id="tools">
+      <div class="seg" id="segTheme"><button data-theme="light" class="on">Light</button><button data-theme="dark">Dark</button></div>
+      <button class="demo-btn" id="demoBtn"><svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></svg>30-sec walkthrough</button>
+    </div>
+    <div class="phone">
+      <div class="phone-in" id="phoneIn">
+        <div class="island"></div>
+        <div class="sbar" id="sbar">
+          <span>9:41</span>
+          <span class="glyphs">
+            <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7.5" width="3" height="3.5" rx="1"/><rect x="4.5" y="5.5" width="3" height="5.5" rx="1"/><rect x="9" y="3" width="3" height="8" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+            <svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor"><path d="M8 10.5 5.6 7.9a3.4 3.4 0 0 1 4.8 0L8 10.5Zm0-5.6a6.4 6.4 0 0 0-4.5 1.9L1.7 4.9a9 9 0 0 1 12.6 0l-1.8 1.9A6.4 6.4 0 0 0 8 4.9Z"/></svg>
+            <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".6" y=".6" width="20" height="10.8" rx="3" stroke="currentColor" stroke-opacity=".5"/><rect x="2.2" y="2.2" width="16.5" height="7.6" rx="1.8" fill="currentColor"/><path d="M22.3 4.1v3.8a2 2 0 0 0 0-3.8Z" fill="currentColor" fill-opacity=".5"/></svg>
+          </span>
+        </div>
+        <div class="homebar" id="homebar"></div>
+        <div class="finger" id="finger"></div>
+        <div class="screenwrap">
+
+<!-- WELCOME -->
+<section class="scr scr--welcome" data-id="welcome" data-light="1">
+  <div class="hn-wphoto"><img src="img/couple.jpg" alt=""></div>
+  <div class="scr-top">
+    <h2 class="hn-wh hn-serif"><span>Stop swiping.</span><b>Go for a drink.</b></h2>
+  </div>
+  <div class="scr-body">
+    <div class="hn-siacard">
+      <img src="img/sia.png" alt="Sia">
+      <div><div class="k">Sia - Your Matchmaker suggests</div><div class="v">Velvet Room Cafe</div><div class="w">Friday<i></i>8 PM</div></div>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+    </div>
+  </div>
+  <div class="scr-foot">
+    <button class="hn-btn" data-go="intent">Get started</button>
+    <p class="hn-login">Already on Hunch? <b>Log in</b></p>
+  </div>
+</section>
+
+<!-- INTENT -->
+<section class="scr" data-id="intent">
+  <div class="scr-top">
+    <div class="hn-headrow"><button class="hn-back" data-back aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><span class="hn-sect">Dating Preferences</span></div>
+    <div class="hn-prog"><i style="width:20%"></i></div>
+    <h2 class="hn-h">What are you looking for?</h2>
+    <p class="hn-sub">Sia only introduces you to people who want the same.</p>
+  </div>
+  <div class="scr-body"><div class="hn-opts" id="intentList"></div><div style="height:12px"></div></div>
+  <div class="scr-foot"><button class="hn-btn" data-go="avail">Continue</button></div>
+</section>
+
+<!-- AVAILABILITY — their Weekly Schedule -->
+<section class="scr" data-id="avail">
+  <div class="scr-top">
+    <div class="hn-headrow"><button class="hn-back" data-back aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><span class="hn-sect">Dating Preferences</span></div>
+    <div class="hn-prog"><i style="width:45%"></i></div>
+    <h2 class="hn-h">When do you generally like to go out for a date?</h2>
+    <p class="hn-sub">Your typical availability - not a strict calendar. However more options = more flexibility.</p>
+  </div>
+  <div class="scr-body">
+    <div class="hn-week">
+      <div class="hn-week-t"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.2" fill="currentColor"/></svg>Weekly Schedule</div>
+      <div class="hn-grid" id="weekGrid"></div>
+      <div class="hn-legend">
+        <span><svg viewBox="0 0 24 24"><path d="M4 18h16M7 14.5a5 5 0 0 1 10 0M12 4v3M5.2 7.6l1.6 1.6M18.8 7.6l-1.6 1.6M7 21h10"/></svg>Morning</span>
+        <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>Afternoon</span>
+        <span><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/><path d="M17 3v4M15 5h4"/></svg>Evening</span>
+      </div>
+    </div>
+    <div style="height:12px"></div>
+  </div>
+  <div class="scr-foot">
+    <p class="hn-helper" id="slotCount"></p>
+    <button class="hn-btn" id="availBtn" data-go="date">Continue</button>
+  </div>
+</section>
+
+<!-- FIRST DATE: vibe + price range -->
+<section class="scr" data-id="date">
+  <div class="scr-top">
+    <div class="hn-headrow"><button class="hn-back" data-back aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><span class="hn-sect">Dating Preferences</span></div>
+    <div class="hn-prog"><i style="width:75%"></i></div>
+    <h2 class="hn-h">What's your ideal first date?</h2>
+    <p class="hn-sub">Sia picks the place, so tell her what you like.</p>
+  </div>
+  <div class="scr-body">
+    <div class="hn-lab">Kind of place</div>
+    <div class="hn-vibes" id="vibeGrid"></div>
+    <div class="hn-lab">Price range</div>
+    <div class="hn-bud" id="budGrid"></div>
+    <p class="hn-budnote" id="budNote"></p>
+    <div style="height:12px"></div>
+  </div>
+  <div class="scr-foot"><button class="hn-btn" data-go="loader">Plan my first date</button></div>
+</section>
+
+<!-- LOADER -->
+<section class="scr" data-id="loader">
+  <div class="scr-top" style="padding-top:60px"></div>
+  <div class="scr-body">
+    <div class="hn-loadwrap">
+      <div class="hn-siaring"><img src="img/sia.png" alt="Sia"></div>
+      <h2 class="hn-load-h">Sia is planning<br>your first date</h2>
+      <div class="hn-lsteps" id="loadSteps">
+        <div class="hn-ls"><span class="d"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="t">—</span></div>
+        <div class="hn-ls"><span class="d"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="t">—</span></div>
+        <div class="hn-ls"><span class="d"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="t">—</span></div>
+        <div class="hn-ls"><span class="d"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="t">Only photo-verified people</span></div>
+      </div>
+      <div class="hn-story"><p id="qText">—</p><b id="qWho">—</b></div>
+    </div>
+  </div>
+  <div class="scr-foot clean"></div>
+</section>
+
+<!-- PAYOFF: Sia's first plan -->
+<section class="scr" data-id="plan">
+  <div class="scr-top">
+    <div class="hn-headrow"><button class="hn-back" data-back aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><span class="hn-sect">Your first plan</span></div>
+    <h2 class="hn-h" style="margin-top:14px" id="planH"></h2>
+  </div>
+  <div class="scr-body">
+    <div class="hn-sia">
+      <div class="hn-sia-h"><img src="img/sia.png" alt="">Sia | Your Matchmaker</div>
+      <p id="planText"></p>
+      <div class="hn-venue">
+        <div class="n">Velvet Room Cafe in SoHo</div>
+        <div class="m"><span><span class="st">★</span> 4.4</span><i></i><span>SoHo</span><i></i><span>Cafe &amp; Bar</span><i></i><span class="dl" id="venueDl"></span></div>
+        <div class="ph"><img src="img/venue1.jpg" alt=""><img src="img/venue2.jpg" alt=""></div>
+      </div>
+    </div>
+    <div class="hn-lab">Other times you're free</div>
+    <div class="hn-slots" id="slotChips"></div>
+    <div class="hn-drop">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <div><b>Your first drop: today, 5 PM</b><span>10 verified profiles, picked for <span id="dropFor"></span>.</span></div>
+    </div>
+  </div>
+  <div class="scr-foot"><button class="hn-btn" data-go="paywall">Continue</button></div>
+</section>
+
+<!-- PAYWALL -->
+<section class="scr scr--pay" data-id="paywall">
+  <div class="scr-top">
+    <div class="hn-payphoto"><img src="img/couple.jpg" alt="">
+      <div class="hn-plus"><img src="img/wordmark-a.png" alt="hunch"><span>Plus</span></div>
+    </div>
+    <button class="hn-x" id="payClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="scr-body" style="padding:0">
+    <h2 class="hn-payh" id="payH"></h2>
+    <div style="padding:0 22px">
+      <div class="hn-proof">
+        <div><b>2.4M+</b><span>daters on Hunch</span></div>
+        <div><b>1.47M+</b><span>dates planned</span></div>
+        <div><b>&lt;5 days</b><span>from match to date</span></div>
+      </div>
+      <div class="hn-plans" id="planList">
+        <button class="hn-plan" data-v="month">
+          <span class="l"><span class="hn-radio"><i></i></span><span><span class="t">Monthly</span><span class="s">$5.77 a week</span></span></span>
+          <span class="p">$24.99<small>per month</small></span>
+        </button>
+        <button class="hn-plan" data-v="week">
+          <span class="l"><span class="hn-radio"><i></i></span><span><span class="t">Weekly</span><span class="s">Try it for a week</span></span></span>
+          <span class="p">$9.99<small>per week</small></span>
+        </button>
+      </div>
+      <div class="hn-feat">
+        <div class="hn-f"><span class="c"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>See who asked you</b> for a drink</span></div>
+        <div class="hn-f"><span class="c"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Swaps</b> for drop profiles that don't fit</span></div>
+        <div class="hn-f"><span class="c"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Chat extension</b> and <b>read receipts</b></span></div>
+      </div>
+      <p class="hn-quote"><q>Moving in together in May.</q><span>Ryan &amp; Casey · NYC</span></p>
+      <div style="height:12px"></div>
+    </div>
+  </div>
+  <div class="scr-foot">
+    <p class="hn-trust">Billed by the App Store · cancel anytime in Settings</p>
+    <button class="hn-btn" id="payCta"></button>
+    <div class="hn-legal"><a>Terms</a><a>Privacy</a><a>Restore</a></div>
+  </div>
+</section>
+
+<!-- OFFER ON CLOSE -->
+<section class="scr scr--offer sheet" data-id="offer">
+  <div class="scr-top">
+    <div class="hn-handle"></div>
+    <button class="hn-x" id="offClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <h2 class="hn-oh"><span>Before you go —</span>3 months, <i style="font-style:normal;white-space:nowrap">$3.85 a week</i></h2>
+    <p class="hn-osub">61% less than paying weekly. Same Hunch Plus.</p>
+  </div>
+  <div class="scr-body">
+    <div class="hn-tbl">
+      <div class="hn-tr hd"><span></span><span>Free</span><span>Plus</span></div>
+      <div class="hn-tr"><span>Daily drop of 10 profiles</span><span class="g"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="y"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span></div>
+      <div class="hn-tr"><span>Up to 3 active chats</span><span class="g"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="y"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span></div>
+      <div class="hn-tr"><span>See who asked you out</span><span class="bl">blurred</span><span class="y"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span></div>
+      <div class="hn-tr"><span>Swap profiles that don't fit</span><span class="n">—</span><span class="y"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span></div>
+      <div class="hn-tr"><span>Chat extension</span><span class="n">—</span><span class="y"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span></div>
+      <div class="hn-tr"><span>Read receipts</span><span class="n">—</span><span class="y"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span></div>
+    </div>
+    <div class="hn-ocard">
+      <div><div class="t">Hunch Plus · 3 Months</div><div class="s">One payment, every 3 months</div></div>
+      <div class="p"><b>$49.99</b><small>$3.85 a week</small></div>
+    </div>
+    <div style="height:12px"></div>
+  </div>
+  <div class="scr-foot">
+    <button class="hn-btn" id="offerCta">Get 3 months — $49.99</button>
+    <button class="hn-ghost" id="offerNo">Keep the free plan</button>
+  </div>
+</section>
+
+<!-- NOTIFICATIONS, after purchase -->
+<section class="scr" data-id="notify">
+  <div class="scr-top">
+    <p class="hn-done">You're on Hunch Plus</p>
+    <h2 class="hn-h" style="margin-top:8px">Don't miss your 5 PM drop</h2>
+  </div>
+  <div class="scr-body">
+    <div class="hn-notes">
+      <div class="hn-note"><img src="img/icon.png" alt=""><div><b>Hunch <small>5:00 PM</small></b>Your 10 profiles for today are here.</div></div>
+      <div class="hn-note"><img src="img/sia.png" alt=""><div><b>Sia <small id="noteWhen"></small></b><span id="noteText"></span></div></div>
+    </div>
+    <p class="hn-perm">Just these two: your daily drop, and Sia when she has a plan for you. Nothing else.</p>
+  </div>
+  <div class="scr-foot">
+    <button class="hn-btn" data-go="welcome">Turn on notifications</button>
+    <button class="hn-ghost" data-go="welcome">Not now</button>
+  </div>
+</section>
+
+        </div>
+      </div>
+    </div>
+    <div class="demo-cap hidden" id="demoCap"><div class="bar"><i id="demoProg"></i></div><p id="demoTxt"></p><button id="demoStop">Stop</button></div>
+    <div class="chips" id="chips"></div>
+    <p class="chiphint">Jump to any screen — answers already filled in.</p>
+    <div class="qr"><img src="img/qr.svg" alt="QR code for this prototype"><span><b>Open it on your phone</b>Scan to try the flow in your hand.</span></div>
+  </div>
+  <div class="panelcol"><div class="pn" id="panel"></div></div>
+</div>
+</div><!-- /view-proto -->
+
+<script>
+/* ================= data ================= */
+var DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+var DAYL=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+var PARTS=[{k:'m',l:'morning',time:'11 AM'},{k:'a',l:'afternoon',time:'3 PM'},{k:'e',l:'evening',time:'8 PM'}];
+var INTENTS=[
+ {k:'ltp',l:'Long Term Partner',s:'a long-term partner',ic:'<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>'},
+ {k:'open',l:'Long-term, open to short',s:'something that could last',ic:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/>'},
+ {k:'short',l:'Short-term fun',s:'something fun',ic:'<path d="M8 3h8l-1 6a3 3 0 0 1-6 0Z"/><path d="M12 12v7M8.5 21h7"/>'},
+ {k:'new',l:'New friends',s:'new friends',ic:'<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.2A4.5 4.5 0 0 1 21 18.5"/>'},
+ {k:'unsure',l:'Still figuring it out',s:'whatever feels right',ic:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.2 2.4c-.5.2-.7.6-.7 1.1v.5M12 17h.01"/>'}
+];
+var VIBES=[
+ {k:'drinks',l:'Drinks',d:'Cocktails, wine bar',p:'cocktail bar',ic:'<path d="M5 4h14l-7 8Z"/><path d="M12 12v8M8 20h8"/>'},
+ {k:'coffee',l:'Coffee',d:'Daytime, easy',p:'café',ic:'<path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/>'},
+ {k:'dinner',l:'Dinner',d:'Sit down, talk',p:'dinner spot',ic:'<path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M16 3c-1.7 1.3-2 4-2 6s1 3 2 3v9"/>'},
+ {k:'activity',l:'Something to do',d:'Bowling, a gallery',p:'place with something to do',ic:'<path d="m12 3 2.3 5.3 5.7.5-4.3 3.8 1.3 5.6L12 15.3 7 18.2l1.3-5.6L4 8.8l5.7-.5Z"/>'}
+];
+var BUD=[{n:1,l:'Keep it casual — under $20 each'},{n:2,l:'A nice evening — around $20–40 each'},{n:3,l:'Make it special — $40–80 each'},{n:4,l:'Treat yourselves — $80+ each'}];
+/* Real Stories from hunch.co, verbatim */
+var QUOTES=[["We've been together since May.","Liam & Brooke · Brooklyn"],["Six months in, we've been back ten times.","Matt & Riley · NYC"],["We're getting a dog next month.","Ethan & Chloe · Austin"],["Eight months later, here we are.","Nate & Jess · NYC"]];
+
+function defaults(){ return {theme:'light', intent:'ltp', slots:['4e','5a','5e','6m','6a','6e'], vibes:['drinks'], bud:2, pick:0, plan:'month'}; }
+var S=defaults();
+
+/* next real dates for the ticked slots, starting tomorrow */
+function slotList(){
+  var out=[], now=new Date();
+  for(var i=1;i<=14 && out.length<6;i++){
+    var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i), wd=(d.getDay()+6)%7;
+    for(var p=2;p>=0;p--){ var key=wd+PARTS[p].k; if(S.slots.indexOf(key)>-1) out.push({d:d,wd:wd,p:p,key:key}); }
+  }
+  return out;
+}
+function slotTxt(s,short){ return (short?DAYS[s.wd]:DAYL[s.wd])+(short?' ':' @ ')+PARTS[s.p].time; }
+function dateTxt(d){ return d.toLocaleDateString('en-US',{month:'short',day:'numeric'}); }
+function joinL(a){ return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1]; }
+function dollars(n,dim){ return '<em>'+'$'.repeat(n)+'</em>'+(dim?'$'.repeat(4-n):''); }
+function freeSummary(){
+  var by={}; S.slots.forEach(function(k){ var d=+k[0]; (by[d]=by[d]||[]).push(k[1]); });
+  var ds=Object.keys(by).map(Number).sort();
+  return joinL(ds.map(function(d){ var p=by[d]; if(p.length===3) return DAYS[d]; return DAYS[d]+' '+p.map(function(x){ return PARTS.filter(function(q){return q.k===x;})[0].l; }).join(' & '); }));
+}
+
+/* ================= builders ================= */
+var bx='<span class="bx"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>';
+var ckc='<svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>';
+function build(){
+  var il=document.getElementById('intentList'); il.innerHTML='';
+  INTENTS.forEach(function(o){ var b=document.createElement('button'); b.className='hn-opt'; b.dataset.v=o.k;
+    b.innerHTML='<svg class="ic" viewBox="0 0 24 24">'+o.ic+'</svg><span>'+o.l+'</span>'+bx;
+    b.addEventListener('click',function(){ S.intent=o.k; syncScreen(); }); il.appendChild(b); });
+  var g=document.getElementById('weekGrid'), h='<span class="dh">D/T</span>';
+  DAYS.forEach(function(d,i){ h+='<span class="dh'+(i>4?' we':'')+'">'+d+'</span>'; });
+  var RI=['<path d="M4 18h16M7 14.5a5 5 0 0 1 10 0M12 4v3M5.2 7.6l1.6 1.6M18.8 7.6l-1.6 1.6M7 21h10"/>',
+    '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>',
+    '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/><path d="M17 3v4M15 5h4"/>'];
+  PARTS.forEach(function(p,pi){ h+='<span class="rh"><svg viewBox="0 0 24 24">'+RI[pi]+'</svg></span>';
+    DAYS.forEach(function(d,di){ h+='<button class="hn-cell" data-k="'+di+p.k+'" aria-label="'+DAYL[di]+' '+p.l+'">'+ckc+'</button>'; }); });
+  g.innerHTML=h;
+  g.querySelectorAll('.hn-cell').forEach(function(c){ c.addEventListener('click',function(){
+    var k=c.dataset.k, i=S.slots.indexOf(k); if(i>-1) S.slots.splice(i,1); else S.slots.push(k); S.pick=0; syncScreen(); }); });
+  var vg=document.getElementById('vibeGrid'); vg.innerHTML='';
+  VIBES.forEach(function(o){ var b=document.createElement('button'); b.className='hn-vibe'; b.dataset.v=o.k;
+    b.innerHTML='<svg viewBox="0 0 24 24">'+o.ic+'</svg><b>'+o.l+'</b><small>'+o.d+'</small>';
+    b.addEventListener('click',function(){ var i=S.vibes.indexOf(o.k); if(i>-1){ if(S.vibes.length>1) S.vibes.splice(i,1); } else S.vibes.unshift(o.k); syncScreen(); });
+    vg.appendChild(b); });
+  var bg=document.getElementById('budGrid'); bg.innerHTML='';
+  BUD.forEach(function(o){ var b=document.createElement('button'); b.dataset.v=o.n; b.innerHTML=dollars(o.n,true);
+    b.addEventListener('click',function(){ S.bud=o.n; syncScreen(); }); bg.appendChild(b); });
+}
+
+/* ================= everything downstream reads S ================= */
+function syncScreen(){
+  document.querySelectorAll('#intentList .hn-opt').forEach(function(b){ b.classList.toggle('on',b.dataset.v===S.intent); });
+  document.querySelectorAll('#weekGrid .hn-cell').forEach(function(c){ c.classList.toggle('on',S.slots.indexOf(c.dataset.k)>-1); });
+  var n=S.slots.length;
+  document.getElementById('slotCount').textContent = n ? (n+' time'+(n>1?'s':'')+' a week — more = more dates') : 'Pick at least one time';
+  document.getElementById('availBtn').disabled=!n;
+  document.querySelectorAll('#vibeGrid .hn-vibe').forEach(function(b){ b.classList.toggle('on',S.vibes.indexOf(b.dataset.v)>-1); });
+  document.querySelectorAll('#budGrid button').forEach(function(b){ b.classList.toggle('on',+b.dataset.v===S.bud); });
+  document.getElementById('budNote').textContent=BUD[S.bud-1].l;
+
+  var it=INTENTS.filter(function(o){return o.k===S.intent;})[0];
+  var vb=VIBES.filter(function(o){return o.k===S.vibes[0];})[0];
+  var vibeNames=VIBES.filter(function(o){return S.vibes.indexOf(o.k)>-1;}).map(function(o){return o.l.toLowerCase();});
+  var sl=slotList(); if(S.pick>=sl.length) S.pick=0; var s=sl[S.pick];
+
+  /* loader reads every answer */
+  var st=document.querySelectorAll('#loadSteps .hn-ls .t');
+  st[0].innerHTML='Free <b>'+(n?freeSummary():'—')+'</b>';
+  st[1].innerHTML='Looking for <b>'+it.s+'</b>';
+  st[2].innerHTML='<b>'+joinL(vibeNames).replace(/^./,function(c){return c.toUpperCase();})+'</b>, '+'$'.repeat(S.bud)+' places near you';
+
+  /* payoff */
+  if(s){
+    document.getElementById('planH').textContent='Your '+slotTxt(s,false)+', planned';
+    document.getElementById('planText').innerHTML='You\'re free <b>'+DAYL[s.wd]+', '+dateTxt(s.d)+' @ '+PARTS[s.p].time+'</b>. I\'ll find someone verified who\'s free then and looking for '+it.s+', and pick a <b>'+'$'.repeat(S.bud)+' '+vb.p+'</b> you\'ll both like. Like this one:';
+  }
+  document.getElementById('venueDl').innerHTML=dollars(S.bud,true);
+  var sc=document.getElementById('slotChips'); sc.innerHTML='';
+  sl.slice(0,3).forEach(function(x,i){ var b=document.createElement('button'); b.className='hn-slot'+(i===S.pick?' on':''); b.dataset.i=i;
+    b.textContent=slotTxt(x,true); b.addEventListener('click',function(){ S.pick=i; syncScreen(); }); sc.appendChild(b); });
+  document.getElementById('dropFor').textContent=it.s;
+
+  /* paywall names their slot */
+  document.getElementById('payH').textContent = s ? 'Make your '+DAYL[s.wd]+' '+PARTS[s.p].time+' a date' : 'Make your next free evening a date';
+  document.querySelectorAll('#planList .hn-plan').forEach(function(b){ b.classList.toggle('on',b.dataset.v===S.plan); });
+  document.getElementById('payCta').textContent = S.plan==='month' ? 'Continue — $24.99 / month' : 'Continue — $9.99 / week';
+
+  /* notification preview */
+  if(s){ document.getElementById('noteWhen').textContent=DAYS[s.wd]+' '+PARTS[s.p].time;
+    document.getElementById('noteText').textContent='I found someone free '+DAYL[s.wd]+' at '+PARTS[s.p].time+'. Want the plan?'; }
+}
+
+/* ================= router ================= */
+var BASE=['welcome','intent','avail','date','loader','plan','paywall','offer','notify'];
+function ORDER(){ return BASE; }
+var LABEL={welcome:'Welcome',intent:'Looking for',avail:'Weekly Schedule',date:'First date',loader:'Loader',plan:'First plan',paywall:'Paywall',offer:'Offer on close',notify:'Notifications'};
+var scr={}, hist=[], cur='welcome', loadTimers=[];
+document.querySelectorAll('.scr').forEach(function(s){ scr[s.dataset.id]=s; });
+
+function chrome(){ var dark=S.theme==='dark', l=dark || !!scr[cur].dataset.light || cur==='paywall';
+  document.getElementById('sbar').classList.toggle('light',l); document.getElementById('homebar').classList.toggle('light',dark || cur==='welcome'); }
+function enter(id){ chrome(); paintChips(); paintPanel(); clearLoad(); if(id==='loader') runLoader(); }
+function go(id,opts){
+  opts=opts||{}; if(id===cur) return;
+  var from=scr[cur], to=scr[id];
+  if(id==='welcome'){ jump('welcome'); return; }
+  if(!opts.back) hist.push(cur);
+  if(from){ from.classList.remove('is-active');
+    if(!to.classList.contains('sheet') && !from.classList.contains('sheet')) from.classList.add('is-past');
+    if(to.classList.contains('sheet')) from.classList.add('is-active'); }
+  Object.keys(scr).forEach(function(k){ if(k!==id&&k!==cur) scr[k].classList.remove('is-active'); });
+  if(from && from.classList.contains('sheet')) scr.paywall.classList.remove('is-active');
+  to.classList.remove('is-past'); to.classList.add('is-active');
+  cur=id; enter(id);
+}
+function back(){
+  if(!hist.length) return;
+  var prev=hist.pop();
+  scr[cur].classList.remove('is-active');
+  scr[prev].classList.remove('is-past'); scr[prev].classList.add('is-active');
+  if(prev==='loader') { prev=hist.pop()||'date'; scr.loader.classList.remove('is-active'); scr[prev].classList.remove('is-past'); scr[prev].classList.add('is-active'); }
+  cur=prev; enter(prev);
+}
+function jump(id){
+  var o=ORDER(), i=o.indexOf(id);
+  Object.keys(scr).forEach(function(k){ scr[k].classList.add('nofx'); scr[k].classList.remove('is-active','is-past'); });
+  hist=o.slice(0,i<0?0:i).filter(function(k){ return k!=='offer'; });
+  if(id==='offer') scr.paywall.classList.add('is-active');
+  scr[id].classList.add('is-active'); cur=id;
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){
+    Object.keys(scr).forEach(function(k){ scr[k].classList.remove('nofx'); }); }); });
+  syncScreen(); enter(id);
+}
+var chipsBuilt=false;
+function paintChips(){
+  var c=document.getElementById('chips');
+  if(!chipsBuilt){ chipsBuilt=true;
+    ORDER().forEach(function(id){
+      var b=document.createElement('button'); b.className='chip'+(id==='offer'?' offer':''); b.textContent=LABEL[id];
+      b.dataset.id=id; b.onclick=function(){ stopDemo(); jump(id); }; c.appendChild(b); });
+  }
+  c.querySelectorAll('.chip').forEach(function(b){ b.classList.toggle('on', b.dataset.id===cur); });
+}
+function clearLoad(){ loadTimers.forEach(clearTimeout); loadTimers=[]; }
+function runLoader(){
+  var k=demo.on?0.48:1, steps=[].slice.call(document.querySelectorAll('#loadSteps .hn-ls'));
+  steps.forEach(function(s){ s.classList.remove('on'); });
+  function showQuote(i){ document.getElementById('qText').textContent='“'+QUOTES[i][0]+'”'; document.getElementById('qWho').textContent=QUOTES[i][1]; }
+  showQuote(0);
+  steps.forEach(function(s,i){ loadTimers.push(setTimeout(function(){ s.classList.add('on'); },(600+i*900)*k)); });
+  [1,2,3].forEach(function(i){ loadTimers.push(setTimeout(function(){ showQuote(i); },(1500+(i-1)*1400)*k)); });
+  loadTimers.push(setTimeout(function(){ if(cur==='loader') go('plan'); },5400*k));
+}
+
+/* ================= wiring ================= */
+document.querySelectorAll('[data-go]').forEach(function(b){ b.addEventListener('click',function(){ if(!b.disabled) go(b.dataset.go); }); });
+document.querySelectorAll('[data-back]').forEach(function(b){ b.addEventListener('click',back); });
+document.querySelectorAll('#planList .hn-plan').forEach(function(b){ b.addEventListener('click',function(){ S.plan=b.dataset.v; syncScreen(); }); });
+document.getElementById('payClose').addEventListener('click',function(){ go('offer'); });
+document.getElementById('payCta').addEventListener('click',function(){ go('notify'); });
+document.getElementById('offerCta').addEventListener('click',function(){ go('notify'); });
+document.getElementById('offClose').addEventListener('click',function(){ jump('welcome'); });
+document.getElementById('offerNo').addEventListener('click',function(){ jump('welcome'); });
+
+function setSeg(id,attr,val){ document.querySelectorAll('#'+id+' button').forEach(function(b){ b.classList.toggle('on', b.dataset[attr]===val); }); }
+function setTheme(th){ S.theme=th; document.getElementById('phoneIn').classList.toggle('dark',th==='dark'); setSeg('segTheme','theme',th); chrome(); }
+document.querySelectorAll('#segTheme button').forEach(function(b){ b.addEventListener('click',function(){ setTheme(b.dataset.theme); }); });
+
+/* ================= the 30-second walkthrough ================= */
+var demo={tok:0,on:false,t0:0,iv:null}, finger=document.getElementById('finger'), phoneIn=document.getElementById('phoneIn');
+function W(ms){ return new Promise(function(r){ setTimeout(r,ms); }); }
+function cap(txt){ document.getElementById('demoTxt').textContent=txt; }
+async function tap(sel,tok){
+  if(demo.tok!==tok) throw 0;
+  var el=document.querySelector(sel); if(!el) return;
+  var r=el.getBoundingClientRect(), p=phoneIn.getBoundingClientRect(), z=p.width/phoneIn.offsetWidth||1;
+  finger.style.left=((r.left-p.left+r.width/2)/z)+'px'; finger.style.top=((r.top-p.top+r.height/2)/z)+'px';
+  finger.classList.add('show'); await W(380); if(demo.tok!==tok) throw 0;
+  finger.classList.add('press'); await W(120); finger.classList.remove('press'); el.click(); await W(160);
+  if(demo.tok!==tok) throw 0;
+}
+async function pause(ms,tok){ await W(ms); if(demo.tok!==tok) throw 0; }
+function startDemo(){
+  stopDemo(); var tok=++demo.tok; demo.on=true; demo.t0=Date.now();
+  var th=S.theme; S=defaults(); S.theme=th; S.slots=['5a','5e','6m','6a','6e']; build(); jump('welcome');
+  document.getElementById('demoCap').classList.remove('hidden');
+  demo.iv=setInterval(function(){ document.getElementById('demoProg').style.width=Math.min(100,(Date.now()-demo.t0)/290)+'%'; },200);
+  (async function(){
+    try{
+      cap('Your welcome screen, your promise: stop swiping, go for a drink.'); await pause(1500,tok);
+      await tap('[data-id=welcome] .hn-btn',tok);
+      cap('What they are looking for — Sia uses it on every screen after.'); await pause(650,tok);
+      await tap('#intentList [data-v=ltp]',tok); await pause(350,tok); await tap('[data-id=intent] .hn-btn',tok);
+      cap('Your Weekly Schedule, working. Add Friday evening.'); await pause(650,tok);
+      await tap('#weekGrid [data-k="4e"]',tok); await pause(500,tok); await tap('#availBtn',tok);
+      cap('Kind of place and price range, in your own $$$$ marks.'); await pause(600,tok);
+      await tap('#vibeGrid [data-v=drinks]',tok); await pause(300,tok); await tap('#budGrid [data-v="3"]',tok); await pause(450,tok);
+      await tap('[data-id=date] .hn-btn',tok);
+      cap('Sia reads every answer back while she plans.'); await pause(2700,tok);
+      cap('The payoff: their first plan, with a real date and time.'); await pause(1300,tok);
+      await tap('#slotChips [data-i="1"]',tok); await pause(700,tok); await tap('#slotChips [data-i="0"]',tok); await pause(500,tok);
+      await tap('[data-id=plan] .hn-btn',tok);
+      cap('The paywall names their Friday 8 PM, with 2.4M daters and a real couple beside the price.'); await pause(2000,tok);
+      await tap('#planList [data-v=week]',tok); await pause(600,tok); await tap('#planList [data-v=month]',tok); await pause(400,tok);
+      cap('They close it. One second chance: 3 months at $3.85 a week.'); await tap('#payClose',tok); await pause(2300,tok);
+      cap('That is the flow. Jump to any screen with the chips below the phone.');
+      finger.classList.remove('show'); await pause(2200,tok); stopDemo();
+    }catch(e){}
+  })();
+}
+function stopDemo(){ if(!demo.on) return; demo.tok++; demo.on=false; clearInterval(demo.iv); finger.classList.remove('show','press');
+  document.getElementById('demoCap').classList.add('hidden'); }
+document.getElementById('demoBtn').addEventListener('click',startDemo);
+document.getElementById('demoStop').addEventListener('click',stopDemo);
+phoneIn.addEventListener('pointerdown',function(e){ if(e.isTrusted && demo.on) stopDemo(); });
+</script>
+<script>
+/* ---- the short panel: hypothesis + potential outcome, nothing else ---- */
+var PANEL = {
+welcome:{ctx:true,t:'Stop swiping. Go for a drink.',
+ kept:'Your App Store opener as a first screen: the couple, the Playfair headline in two weights, Sia\'s suggestion card with its pink glow, and your crimson button with the dark edge.'},
+intent:{ctx:true,t:'What are you looking for?',
+ kept:'Your “Dating Preferences” header and thin progress bar, your grey chips grown into rows. “Long Term Partner” is the label on your own profile cards. The answer is read back on the loader, the plan and the drop.'},
+avail:{ctx:true,t:'When do you generally like to go out for a date?',
+ kept:'Untouched — your Weekly Schedule grid, your copy word for word, Sat and Sun in crimson, the morning, afternoon and evening icons. It works: tick a cell and the plan, the paywall headline and Sia\'s notification all move.'},
+date:{n:3,t:'Let Sia show the first plan before the price',
+ hyp:'Try asking what kind of place and what price range they like, <b>because reviewers already praise you for asking, and the answer is what makes Sia\'s plan feel like theirs</b>.',
+ kept:'Your $$$$ marks from the venue card, picked part dark and the rest grey. Your chip surfaces and line icons.',
+ out:'CR +10–15%'},
+loader:{n:3,t:'Let Sia show the first plan before the price',
+ hyp:'Try reading their answers back while Sia sets up, <b>because a wait only pays off when something personal comes after it</b>. The four couples are from the Real Stories on hunch.co, verbatim.',
+ kept:'Sia\'s avatar and the crimson border of her card.',
+ out:'CR +10–15%'},
+plan:{n:3,t:'Let Sia show the first plan before the price',
+ hyp:'Try showing the first plan before any price, <b>because it turns “we handle the intros, place and time” from a promise into their own Friday</b>. The date is real: the next slot they ticked, counted from today. Tap another time and the paywall follows.',
+ kept:'Sia\'s card and your venue card as they appear in your listing — Velvet Room Cafe, 4.4, SoHo, Cafe & Bar, the photos. The 10 profiles at 5 PM is your free plan as hunch.co describes it.',
+ out:'CR +10–15%'},
+paywall:{n:2,t:'Put their free evening in the headline',
+ hyp:'Try naming the slot they just ticked in the headline, <b>because when someone is free is the one answer only Hunch asks for</b>. Go back to the Weekly Schedule, untick Friday, and the headline changes.',
+ hyp2:'Try putting 2.4M+ daters, 1.47M+ dates planned, under five days to a date and one couple\'s line beside the plans, <b>because your recent reviews keep asking whether the people are real</b>. Every figure and the quote are from hunch.co.',
+ n2:4, out2:'CR +10–15%',
+ kept:'Built from your parts: the couple photo, the hunch wordmark, crimson checks and radios, your button with its dark edge. Monthly $24.99 and Weekly $9.99 are your App Store prices, and $5.77 a week is the monthly price spread over a year.',
+ out:'CR +15–20%'},
+offer:{n:1,t:'Give one real second chance on close',
+ hyp:'Try showing your 3 Months plan once, when someone closes the paywall, <b>because $49.99 for three months is $3.85 a week, 61% less than weekly, and nobody is shown that sum</b>. It is a real price in your store, so there is no made-up discount and no timer.',
+ kept:'The Free vs Plus rows are your own plan page: 10 profiles, 3 active chats, blurred drink invites on Free; swaps, unblurred invites, chat extension and read receipts on Plus. The cream is your listing background.',
+ out:'ARPU +10–15%'},
+notify:{n:5,t:'Ask for notifications after the purchase, as the 5 PM drop',
+ hyp:'Try asking once the purchase is done, showing the two messages they will actually get, <b>because a daily drop at 5 PM and a plan from Sia are reasons to say yes</b>. A cold system prompt gives them no reason.',
+ kept:'Your app icon, Sia, your crimson and your button. Sia\'s message uses the slot they picked.',
+ out:'CR +10–15%'}
+};
+function outBlock(lab,val){ return '<div class="pn-out"><div class="lab">'+lab+'</div><div class="v">'+val+'</div></div>'; }
+function paintPanel(){
+  var d=PANEL[cur]; if(!d) return; var h='';
+  if(d.ctx){
+    h += '<div class="pn-n ctx">Context · no change proposed</div><h3 class="pn-t">'+d.t+'</h3><div class="pn-kept">'+d.kept+'</div>';
+  } else {
+    h += '<div class="pn-n">Idea '+d.n+' of 5</div><h3 class="pn-t">'+d.t+'</h3><p class="pn-hyp">'+d.hyp+'</p>'
+       + outBlock('Potential outcome · based on Adapty data', d.out);
+    if(d.hyp2){ h += '<div class="pn-sep"></div><div class="pn-n">Idea '+d.n2+' of 5</div><p class="pn-hyp" style="margin-top:12px">'+d.hyp2+'</p>'
+       + outBlock('Potential outcome · based on Adapty data', d.out2); }
+    h += '<div class="pn-kept"><b>Your design, unchanged.</b> '+d.kept+'</div>';
+  }
+  h += '<div class="pn-foot">Ranges are Adapty’s expected effect from tests across 30,000+ subscription apps — not measured lift for Hunch. Prices, figures and quotes come from your own published material.</div>';
+  document.getElementById('panel').innerHTML=h;
+}
+
+/* ---- views, jumps from the overview ---- */
+function showView(v){
+  if(v!=='proto') stopDemo();
+  document.querySelectorAll('.view').forEach(function(x){ x.classList.remove('on'); });
+  document.getElementById('view-'+v).classList.add('on');
+  document.querySelectorAll('.nav-links button[data-view]').forEach(function(b){ b.classList.toggle('on', b.dataset.view===v); });
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('[data-view]').forEach(function(b){ b.addEventListener('click',function(){ showView(b.dataset.view); }); });
+document.querySelectorAll('.idea[data-jump]').forEach(function(b){ b.addEventListener('click',function(){ showView('proto'); jump(b.dataset.jump); }); });
+document.querySelectorAll('[data-demo]').forEach(function(b){ b.addEventListener('click',function(){ showView('proto'); startDemo(); }); });
+
+build();
+scr.welcome.classList.add('is-active');
+syncScreen(); chrome(); paintChips(); paintPanel();
+if(/[?&]open=proto/.test(location.search)) showView('proto');
+</script>
+</body>
+</html>
